@@ -1,2 +1,2 @@
-obj-m := lab5hello1.o
+obj-m := lab6hello1.o
 ccflags-y += -g

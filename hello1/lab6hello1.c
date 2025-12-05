@@ -6,10 +6,10 @@
 #include <linux/ktime.h>
 #include <linux/slab.h>
 
-#define LAB5_MESSAGE "Hello, World!\n"
+#define LAB6_MESSAGE "Hello, World!\n"
 
 MODULE_AUTHOR("Vanya Braslavets");
-MODULE_DESCRIPTION("Lab 5 main module");
+MODULE_DESCRIPTION("Lab 6 main module");
 MODULE_LICENSE("Dual BSD/GPL");
 
 
@@ -34,7 +34,7 @@ void print_hello(void) {
     TimestampNode *node;
 
     timeStart = ktime_get();
-    pr_info(LAB5_MESSAGE);
+    pr_info(LAB6_MESSAGE);
     timeEnd = ktime_get();
 
     node = kmalloc(sizeof(TimestampNode), GFP_KERNEL);
@@ -55,7 +55,7 @@ void print_hello(void) {
 }
 EXPORT_SYMBOL(print_hello);
 
-static int __init lab5hello1_init(void)
+static int __init lab6hello1_init(void)
 {
     timestamps = (Timestamps){
         .stamps = LIST_HEAD_INIT(timestamps.stamps),
@@ -64,7 +64,7 @@ static int __init lab5hello1_init(void)
     return 0;
 }
 
-static void __exit lab5hello1_exit(void)
+static void __exit lab6hello1_exit(void)
 {
     int i = 0;
     TimestampNode *e, *n;
@@ -77,5 +77,5 @@ static void __exit lab5hello1_exit(void)
     }
 }
 
-module_init(lab5hello1_init);
-module_exit(lab5hello1_exit);
+module_init(lab6hello1_init);
+module_exit(lab6hello1_exit);

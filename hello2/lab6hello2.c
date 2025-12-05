@@ -6,10 +6,10 @@
 #include <linux/slab.h>
 #include <linux/bug.h>
 
-#include <lab5hello1.h>
+#include <lab6hello1.h>
 
 MODULE_AUTHOR("Vanya Braslavets");
-MODULE_DESCRIPTION("Lab 4 module");
+MODULE_DESCRIPTION("Lab 6 dependent module");
 MODULE_LICENSE("Dual BSD/GPL");
 
 
@@ -19,7 +19,7 @@ module_param(amount, uint, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(amount, "Amount of times to print a string. Recommended value: 1..=5. Allowed value: 0..=10");
 
 
-static int __init lab5hello2_init(void)
+static int __init lab6hello2_init(void)
 {
     uint i;
 
@@ -42,9 +42,9 @@ static int __init lab5hello2_init(void)
     return 0;
 }
 
-static void __exit lab5hello2_exit(void)
+static void __exit lab6hello2_exit(void)
 {
 }
 
-module_init(lab5hello2_init);
-module_exit(lab5hello2_exit);
+module_init(lab6hello2_init);
+module_exit(lab6hello2_exit);

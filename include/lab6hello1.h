@@ -1,0 +1,1 @@
+../hello1/lab6hello1.h

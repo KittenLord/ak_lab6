@@ -1,2 +1,2 @@
-obj-m := lab5hello2.o
-ccflags-y += -I/home/vanya/vault/kpi/study/semester5/ak/lab5/project/include -g
+obj-m := lab6hello2.o
+ccflags-y += -g -I/home/vanya/vault/kpi/study/semester5/ak/lab6/project/include

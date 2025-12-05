@@ -11,7 +11,7 @@ with-env {
     make
 }
 
-cp lab5hello1.ko ../../../shared/busybox/_install/bin/
+cp lab6hello1.ko ../../../shared/busybox/_install/bin/
 
 cd ..
 
@@ -26,4 +26,4 @@ with-env {
     make
 }
 
-cp lab5hello2.ko ../../../shared/busybox/_install/bin/
+cp lab6hello2.ko ../../../shared/busybox/_install/bin/
