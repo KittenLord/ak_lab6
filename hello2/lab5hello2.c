@@ -4,6 +4,7 @@
 #include <linux/printk.h>
 #include <linux/ktime.h>
 #include <linux/slab.h>
+#include <linux/bug.h>
 
 #include <lab5hello1.h>
 
@@ -26,10 +27,13 @@ static int __init lab5hello2_init(void)
     else if(amount == 0 || (6 <= amount && amount <= 10)) {
         pr_warn(KERN_EMERG "WARNING: Recommended value for `amount` is 1..=5. Received value: %d\n", amount);
     }
-    else if(amount > 10) {
-        pr_err(KERN_EMERG "ERROR: Recommended value for `amount` is 1..=5. Received value: %d\n", amount);
-        return -EINVAL;
-    }
+
+    // else if(amount > 10) {
+    //     pr_err(KERN_EMERG "ERROR: Recommended value for `amount` is 1..=5. Received value: %d\n", amount);
+    //     return -EINVAL;
+    // }
+
+    BUG_ON(amount > 10);
 
     for(i = 0; i < amount; i++) {
         print_hello();

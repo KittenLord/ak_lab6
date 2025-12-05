@@ -29,6 +29,7 @@ static Timestamps timestamps;
 
 
 void print_hello(void) {
+    static int dummyFailureCounter = 0;
     ktime_t timeStart, timeEnd;
     TimestampNode *node;
 
@@ -37,7 +38,13 @@ void print_hello(void) {
     timeEnd = ktime_get();
 
     node = kmalloc(sizeof(TimestampNode), GFP_KERNEL);
-    if(!node) return;
+
+    // NOTE: An out of memory error is simulated
+    if(dummyFailureCounter++ == 5) {
+        node = NULL;
+    }
+
+    // BUG_ON(!node);
 
     *node = (TimestampNode){
         .timeStart = timeStart,
